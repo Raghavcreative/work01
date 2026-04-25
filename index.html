@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amber Construction - Premium Construction Company in Chennai</title>
+    <meta name="description" content="Amber Construction - Building your vision into reality. Premium construction services in Chennai with quality materials and on-time delivery.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --charcoal: #2c2c2c;
+            --beige: #f5f0e8;
+            --gold: #c9a962;
+            --steel: #6b7280;
+            --light-gray: #f8f9fa;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-hover: rgba(0, 0, 0, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--charcoal);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px var(--shadow);
+            padding: 15px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--beige) 0%, var(--white) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cg fill='none' stroke='%232c2c2c' stroke-width='2'%3E%3Crect x='100' y='200' width='150' height='200'/%3E%3Crect x='300' y='150' width='200' height='300'/%3E%3Crect x='550' y='100' width='180' height='350'/%3E%3Cline x1='50' y1='500' x2='750' y2='500'/%3E%3Cline x1='100' y1='400' x2='250' y2='400'/%3E%3Cline x1='300' y1='350' x2='500' y2='350'/%3E%3Cpolygon points='600,50 650,100 550,100'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center right;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--charcoal);
+        }
+
+        .hero-text h1 span {
+            color: var(--gold);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--steel);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--steel);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: var(--charcoal);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--charcoal);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--charcoal);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--charcoal);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        .hero-illustration {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .building-illustration {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+
+        .section-header p {
+            color: var(--steel);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto 0;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: var(--light-gray);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: transparent;
+            border: 2px solid var(--charcoal);
+            color: var(--charcoal);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow-hover);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--charcoal);
+        }
+
+        .project-location {
+            color: var(--steel);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .project-type {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--beige);
+            color: var(--charcoal);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Our Goal Section */
+        .goal {
+            background: var(--white);
+        }
+
+        .goal-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .goal-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--charcoal);
+        }
+
+        .goal-text p {
+            color: var(--steel);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--gold);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -36px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--gold);
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 5px;
+        }
+
+        .timeline-desc {
+            color: var(--steel);
+            font-size: 0.9rem;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            background: var(--beige);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow-hover);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+
+        .feature-desc {
+            color: var(--steel);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border: 2px solid var(--light-gray);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px var(--shadow-hover);
+            border-color: var(--gold);
+        }
+
+        .pricing-card.recommended {
+            border-color: var(--gold);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.recommended:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .recommended-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--gold);
+            color: var(--white);
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+
+        .plan-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--steel);
+            font-weight: 400;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            color: var(--steel);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+
+        .plan-features li i {
+            color: var(--gold);
+            margin-right: 10px;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--light-gray);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .contact-info {
+            padding: 40px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--beige);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--charcoal);
+        }
+
+        .info-text p {
+            color: var(--steel);
+            line-height: 1.6;
+        }
+
+        .map-container {
+            margin-top: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo i {
+            color: var(--gold);
+        }
+
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text p {
+                margin: 0 auto 30px;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-illustration {
+                order: -1;
+            }
+
+            .goal-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 100px 40px;
+                gap: 30px;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 20px var(--shadow);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -6px);
+            }
+
+            .pricing-card.recommended {
+                transform: scale(1);
+            }
+
+            .pricing-card.recommended:hover {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .btn {
+                display: block;
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-building"></i>
+                Amber Construction
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#goal" class="nav-link">Our Goal</a></li>
+                <li><a href="#why-us" class="nav-link">Why Us</a></li>
+                <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-pattern"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>We Build Your <span>Vision</span> Into Reality</h1>
+                    <p>Amber Construction delivers premium construction services in Chennai with unmatched quality, precision, and commitment to excellence.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="150">0</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="15">0</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="120">0</span>
+                            <span class="stat-label">Happy Clients</span>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn">Get Quote</a>
+                    <a href="#projects" class="btn btn-outline">View Projects</a>
+                </div>
+                <div class="hero-illustration fade-in">
+                    <svg class="building-illustration" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Main Building -->
+                        <rect x="150" y="100" width="200" height="250" fill="#2c2c2c" opacity="0.1"/>
+                        <rect x="160" y="110" width="180" height="230" fill="#f5f0e8" stroke="#c9a962" stroke-width="2"/>
+                        
+                        <!-- Windows -->
+                        <rect x="180" y="130" width="40" height="50" fill="#6b7280" opacity="0.3"/>
+                        <rect x="240" y="130" width="40" height="50" fill="#6b7280" opacity="0.3"/>
+                        <rect x="300" y="130" width="40" height="50" fill="#6b7280" opacity="0.3"/>
+                        
+                        <rect x="180" y="200" width="40" height="50" fill="#6b7280" opacity="0.3"/>
+                        <rect x="240" y="200" width="40" height="50" fill="#6b7280" opacity="0.3"/>
+                        <rect x="300" y="200" width="40" height="50" fill="#6b7280" opacity="0.3"/>
+                        
+                        <rect x="180" y="270" width="40" height="50" fill="#6b7280" opacity="0.3"/>
+                        <rect x="240" y="270" width="40" height="50" fill="#6b7280" opacity="0.3"/>
+                        <rect x="300" y="270" width="40" height="50" fill="#6b7280" opacity="0.3"/>
+                        
+                        <!-- Side Building -->
+                        <rect x="80" y="200" width="80" height="150" fill="#2c2c2c" opacity="0.08"/>
+                        <rect x="90" y="210" width="60" height="130" fill="#ffffff" stroke="#c9a962" stroke-width="1.5"/>
+                        
+                        <rect x="100" y="230" width="20" height="30" fill="#6b7280" opacity="0.3"/>
+                        <rect x="130" y="230" width="20" height="30" fill="#6b7280" opacity="0.3"/>
+                        <rect x="100" y="280" width="20" height="30" fill="#6b7280" opacity="0.3"/>
+                        <rect x="130" y="280" width="20" height="30" fill="#6b7280" opacity="0.3"/>
+                        
+                        <!-- Crane -->
+                        <line x1="380" y1="350" x2="380" y2="80" stroke="#c9a962" stroke-width="4"/>
+                        <line x1="380" y1="80" x2="450" y2="80" stroke="#c9a962" stroke-width="3"/>
+                        <line x1="380" y1="100" x2="450" y2="100" stroke="#c9a962" stroke-width="2"/>
+                        <line x1="450" y1="80" x2="450" y2="100" stroke="#c9a962" stroke-width="2"/>
+                        <circle cx="380" cy="70" r="8" fill="#c9a962"/>
+                        
+                        <!-- Ground -->
+                        <rect x="0" y="350" width="500" height="50" fill="#2c2c2c" opacity="0.05"/>
+                        
+                        <!-- Blueprint elements -->
+                        <line x1="50" y1="380" x2="450" y2="380" stroke="#c9a962" stroke-width="1" stroke-dasharray="5,5"/>
+                        <circle cx="250" cy="350" r="30" fill="none" stroke="#c9a962" stroke-width="1" opacity="0.5"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Projects</h2>
+                <p>Explore our portfolio of premium residential and commercial constructions</p>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="filter-buttons fade-in">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="residential">Residential</button>
+                <button class="filter-btn" data-filter="commercial">Commercial</button>
+                <button class="filter-btn" data-filter="interiors">Interiors</button>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card fade-in" data-category="residential">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop" alt="Luxury Villa" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Luxury Villa</h3>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Adyar, Chennai</p>
+                        <span class="project-type">Residential</span>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in" data-category="commercial">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop" alt="Office Complex" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Tech Park Office</h3>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> OMR, Chennai</p>
+                        <span class="project-type">Commercial</span>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in" data-category="residential">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop" alt="Modern Apartment" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Skyline Apartments</h3>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Anna Nagar, Chennai</p>
+                        <span class="project-type">Residential</span>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in" data-category="interiors">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&h=600&fit=crop" alt="Interior Design" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Premium Interiors</h3>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Boat Club, Chennai</p>
+                        <span class="project-type">Interiors</span>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in" data-category="commercial">
+                    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&h=600&fit=crop" alt="Shopping Mall" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">City Center Mall</h3>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> T Nagar, Chennai</p>
+                        <span class="project-type">Commercial</span>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in" data-category="residential">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop" alt="Independent House" class="project-image">
+                    <div class="project-info">
+                        <h3 class="project-title">Green Valley Home</h3>
+                        <p class="project-location"><i class="fas fa-map-marker-alt"></i> Velachery, Chennai</p>
+                        <span class="project-type">Residential</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Goal Section -->
+    <section class="goal" id="goal">
+        <div class="container">
+            <div class="goal-content">
+                <div class="goal-text fade-in">
+                    <h3>Building Tomorrow's Legacy Today</h3>
+                    <p>At Amber Construction, our vision is to redefine the construction industry in Chennai by delivering exceptional quality, innovative designs, and sustainable building solutions. We are committed to transforming every client's dream into architectural excellence.</p>
+                    <p>Our mission is to maintain the highest standards of construction while ensuring timely delivery, transparent pricing, and complete customer satisfaction throughout the building journey.</p>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-title">Planning & Consultation</div>
+                            <div class="timeline-desc">Understanding your requirements and site analysis</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-title">Design & Architecture</div>
+                            <div class="timeline-desc">Creating detailed blueprints and 3D visualizations</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-title">Execution & Construction</div>
+                            <div class="timeline-desc">Quality construction with premium materials</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-title">Final Delivery</div>
+                            <div class="timeline-desc">Handover with complete documentation and support</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="goal-illustration fade-in">
+                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 400px;">
+                        <!-- Blueprint Background -->
+                        <rect width="400" height="400" fill="#f5f0e8" opacity="0.5"/>
+                        
+                        <!-- Central Building -->
+                        <rect x="150" y="150" width="100" height="150" fill="#2c2c2c" opacity="0.1"/>
+                        <rect x="160" y="160" width="80" height="130" fill="#ffffff" stroke="#c9a962" stroke-width="2"/>
+                        
+                        <!-- Roof -->
+                        <polygon points="160,160 200,130 240,160" fill="#c9a962" opacity="0.3"/>
+                        
+                        <!-- Windows Grid -->
+                        <rect x="170" y="175" width="20" height="25" fill="#6b7280" opacity="0.3"/>
+                        <rect x="210" y="175" width="20" height="25" fill="#6b7280" opacity="0.3"/>
+                        <rect x="170" y="215" width="20" height="25" fill="#6b7280" opacity="0.3"/>
+                        <rect x="210" y="215" width="20" height="25" fill="#6b7280" opacity="0.3"/>
+                        <rect x="170" y="255" width="20" height="25" fill="#6b7280" opacity="0.3"/>
+                        <rect x="210" y="255" width="20" height="25" fill="#6b7280" opacity="0.3"/>
+                        
+                        <!-- Circular Elements -->
+                        <circle cx="200" cy="200" r="80" fill="none" stroke="#c9a962" stroke-width="1" opacity="0.3"/>
+                        <circle cx="200" cy="200" r="60" fill="none" stroke="#c9a962" stroke-width="1" opacity="0.2"/>
+                        
+                        <!-- Measurement Lines -->
+                        <line x1="100" y1="200" x2="150" y2="200" stroke="#c9a962" stroke-width="1"/>
+                        <line x1="250" y1="200" x2="300" y2="200" stroke="#c9a962" stroke-width="1"/>
+                        <line x1="200" y1="100" x2="200" y2="150" stroke="#c9a962" stroke-width="1"/>
+                        <line x1="200" y1="290" x2="200" y2="340" stroke="#c9a962" stroke-width="1"/>
+                        
+                        <!-- Corner Markers -->
+                        <circle cx="100" cy="200" r="5" fill="#c9a962"/>
+                        <circle cx="300" cy="200" r="5" fill="#c9a962"/>
+                        <circle cx="200" cy="100" r="5" fill="#c9a962"/>
+                        <circle cx="200" cy="340" r="5" fill="#c9a962"/>
+                        
+                        <!-- Tools Icon -->
+                        <g transform="translate(320, 320)">
+                            <rect x="0" y="10" width="30" height="8" fill="#c9a962" transform="rotate(-45)"/>
+                            <circle cx="15" cy="5" r="8" fill="#2c2c2c" opacity="0.2"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Why Choose Amber Construction</h2>
+                <p>Experience the difference with our commitment to excellence</p>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="feature-title">Quality Materials</h3>
+                    <p class="feature-desc">We source only premium-grade materials from trusted suppliers to ensure durability and longevity of every structure.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="feature-title">On-Time Delivery</h3>
+                    <p class="feature-desc">Our efficient project management ensures timely completion without compromising on quality standards.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <h3 class="feature-title">Transparent Pricing</h3>
+                    <p class="feature-desc">No hidden costs. Complete transparency in pricing with detailed breakdowns at every stage of construction.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Experienced Team</h3>
+                    <p class="feature-desc">Our skilled architects, engineers, and workers bring 15+ years of expertise to every project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Civil Construction Specifications & Pricing</h2>
+                <p>Choose the perfect plan for your construction needs</p>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card fade-in">
+                    <h3 class="plan-name">Basic Plan</h3>
+                    <div class="plan-price">₹1949<span>/sq.ft</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Standard quality materials</li>
+                        <li><i class="fas fa-check"></i> Basic finishes</li>
+                        <li><i class="fas fa-check"></i> Suitable for budget homes</li>
+                        <li><i class="fas fa-check"></i> Standard design options</li>
+                        <li><i class="fas fa-check"></i> Basic electrical & plumbing</li>
+                        <li><i class="fas fa-check"></i> 1 year warranty</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+                
+                <div class="pricing-card recommended fade-in">
+                    <div class="recommended-badge">Recommended</div>
+                    <h3 class="plan-name">Standard Plan</h3>
+                    <div class="plan-price">₹2140<span>/sq.ft</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Premium quality materials</li>
+                        <li><i class="fas fa-check"></i> Better finishes</li>
+                        <li><i class="fas fa-check"></i> Modern design options</li>
+                        <li><i class="fas fa-check"></i> Enhanced aesthetics</li>
+                        <li><i class="fas fa-check"></i> Premium electrical & plumbing</li>
+                        <li><i class="fas fa-check"></i> 2 years warranty</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+                
+                <div class="pricing-card fade-in">
+                    <h3 class="plan-name">Premium Plan</h3>
+                    <div class="plan-price">₹2400<span>/sq.ft</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> High-end imported materials</li>
+                        <li><i class="fas fa-check"></i> Luxury finishes</li>
+                        <li><i class="fas fa-check"></i> Fully customized design</li>
+                        <li><i class="fas fa-check"></i> Smart home integration</li>
+                        <li><i class="fas fa-check"></i> Premium fixtures & fittings</li>
+                        <li><i class="fas fa-check"></i> 5 years warranty</li>
+                    </ul>
+                    <a href="#contact" class="btn">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Contact Us</h2>
+                <p>Let's discuss your next construction project</p>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-form fade-in">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your project requirements" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info fade-in">
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Office Address</h4>
+                            <p>123, Anna Salai, T Nagar<br>Chennai, Tamil Nadu 600017<br>India</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Phone Number</h4>
+                            <p>+91 98765 43210<br>+91 44 2345 6789</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-text">
+                            <h4>Email Address</h4>
+                            <p>info@amberconstruction.com<br>support@amberconstruction.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d246.74274274274274!2d80.24274274274274!3d13.04274274274274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDAyJzMzLjkiTiA4MMKwMTQnMzMuOSJF!5e0!3m2!1sen!2sin!4v1234567890" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    
+                    <a href="https://wa.me/919876543210" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-building"></i>
+                        Amber Construction
+                    </div>
+                    <p class="footer-desc">Building dreams into reality with premium construction services in Chennai. Quality, trust, and excellence in every project.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#goal">Our Goal</a></li>
+                        <li><a href="#why-us">Why Us</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Residential Construction</a></li>
+                        <li><a href="#">Commercial Buildings</a></li>
+                        <li><a href="#">Interior Design</a></li>
+                        <li><a href="#">Renovation</a></li>
+                        <li><a href="#">Architecture</a></li>
+                        <li><a href="#">Project Management</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i> Chennai, India</li>
+                        <li><i class="fas fa-phone" style="color: var(--gold); margin-right: 10px;"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope" style="color: var(--gold); margin-right: 10px;"></i> info@amberconstruction.com</li>
+                        <li><i class="fas fa-clock" style="color: var(--gold); margin-right: 10px;"></i> Mon - Sat: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Amber Construction. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--gold);"></i> in Chennai</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Scroll animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Counter animation
+        const counters = document.querySelectorAll('.stat-number');
+        let countersAnimated = false;
+
+        const animateCounters = () => {
+            if (countersAnimated) return;
+            
+            const heroSection = document.querySelector('.hero');
+            const heroPosition = heroSection.getBoundingClientRect();
+            
+            if (heroPosition.top < window.innerHeight && heroPosition.bottom >= 0) {
+                countersAnimated = true;
+                
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.textContent = Math.floor(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target + '+';
+                        }
+                    };
+                    
+                    updateCounter();
+                });
+            }
+        };
+
+        window.addEventListener('scroll', animateCounters);
+        animateCounters();
+
+        // Project filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 100);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            
+            alert(`Thank you ${name}! Your message has been sent successfully. We will contact you soon.`);
+            contactForm.reset();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
